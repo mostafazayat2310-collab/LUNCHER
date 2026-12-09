@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لانشر OneUI</string>
+    <string name="search_apps_hint">بحث</string>
+    <string name="home_settings">ضبط الشاشة الرئيسية</string>
+    <string name="wallpapers">الخلفية والنمط</string>
+    <string name="widgets">التطبيقات المصغرة (Widgets)</string>
+    <string name="hide_apps">إخفاء التطبيقات</string>
+    <string name="sort_apps">فرز</string>
+    <string name="sort_alpha">الترتيب الأبجدي</string>
+    <string name="sort_recent">الأحدث</string>
+    <string name="app_info">معلومات التطبيق</string>
+    <string name="uninstall">إلغاء التثبيت</string>
+    <string name="add_to_home">إضافة إلى الشاشة الرئيسية</string>
+    <string name="remove_from_home">إزالة من الرئيسية</string>
+    <string name="hide_app">إخفاء</string>
+    <string name="folder_default_name">مجلد</string>
+    <string name="set_default_launcher">تعيين كلانشر افتراضي</string>
+    <string name="grid_size_home">شبكة الشاشة الرئيسية</string>
+    <string name="grid_size_apps">شبكة شاشة التطبيقات</string>
+    <string name="drawer_style">نمط درج التطبيقات</string>
+    <string name="drawer_paged">صفحات أفقية (One UI)</string>
+    <string name="drawer_vertical">تمرير عمودي</string>
+    <string name="icon_shape">شكل الأيقونات</string>
+    <string name="icon_size">حجم الأيقونات</string>
+    <string name="show_badges">شارات أيقونة التطبيق</string>
+    <string name="swipe_down_notif">السحب لأسفل لفتح الإشعارات</string>
+    <string name="double_tap_lock">النقر المزدوج لقفل الشاشة</string>
+    <string name="show_search_bar">إظهار شريط البحث</string>
+    <string name="enable_accessibility_msg">فعّل خدمة إمكانية الوصول للانشر لتشغيل قفل الشاشة بالنقر المزدوج</string>
+    <string name="enable_notif_badge_msg">اسمح بالوصول للإشعارات لعرض شارات الأيقونات</string>
+    <string name="done">تم</string>
+    <string name="add_page">إضافة صفحة</string>
+    <string name="remove_page">حذف الصفحة الفارغة</string>
+    <string name="no_widgets">لا توجد تطبيقات مصغرة متاحة</string>
+    <string name="notification_listener_label">شارات لانشر OneUI</string>
+    <string name="accessibility_service_label">إيماءات لانشر OneUI</string>
+    <string name="accessibility_service_desc">يسمح بقفل الشاشة عند النقر المزدوج على مساحة فارغة.</string>
+    <string name="recent_apps">الأخيرة</string>
+    <string name="all_apps">كل التطبيقات</string>
+    <string name="clear_search">مسح</string>
+</resources>

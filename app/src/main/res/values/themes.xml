@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OneUILauncher" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="colorPrimary">@color/oneui_blue</item>
+    </style>
+
+    <style name="Theme.OneUILauncher.Settings" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/oneui_blue</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+    </style>
+</resources>

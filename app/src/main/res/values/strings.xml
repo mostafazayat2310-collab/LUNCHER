@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneUI Launcher</string>
+    <string name="search_apps_hint">Search</string>
+    <string name="home_settings">Home screen settings</string>
+    <string name="wallpapers">Wallpaper and style</string>
+    <string name="widgets">Widgets</string>
+    <string name="hide_apps">Hide apps</string>
+    <string name="sort_apps">Sort</string>
+    <string name="sort_alpha">Alphabetical order</string>
+    <string name="sort_recent">Most recent</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="add_to_home">Add to Home</string>
+    <string name="remove_from_home">Remove from Home</string>
+    <string name="hide_app">Hide</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="set_default_launcher">Set as default Home app</string>
+    <string name="grid_size_home">Home screen grid</string>
+    <string name="grid_size_apps">Apps screen grid</string>
+    <string name="drawer_style">Apps screen layout</string>
+    <string name="drawer_paged">Horizontal pages (One UI)</string>
+    <string name="drawer_vertical">Vertical scroll</string>
+    <string name="icon_shape">Icon shape</string>
+    <string name="icon_size">Icon size</string>
+    <string name="show_badges">App icon badges</string>
+    <string name="swipe_down_notif">Swipe down for notification panel</string>
+    <string name="double_tap_lock">Double tap to turn off screen</string>
+    <string name="show_search_bar">Show Search bar in Apps screen</string>
+    <string name="enable_accessibility_msg">Enable OneUI Launcher Accessibility Service for double-tap screen lock</string>
+    <string name="enable_notif_badge_msg">Allow notification access to show app icon badges</string>
+    <string name="done">Done</string>
+    <string name="add_page">Add page</string>
+    <string name="remove_page">Remove empty page</string>
+    <string name="no_widgets">No widgets available</string>
+    <string name="notification_listener_label">OneUI Launcher Badges</string>
+    <string name="accessibility_service_label">OneUI Launcher Gestures</string>
+    <string name="accessibility_service_desc">Allows double-tap on home screen to lock the screen.</string>
+    <string name="recent_apps">Recent</string>
+    <string name="all_apps">All apps</string>
+    <string name="clear_search">Clear</string>
+</resources>

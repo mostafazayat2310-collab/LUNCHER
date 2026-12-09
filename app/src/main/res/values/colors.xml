@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oneui_blue">#0381FE</color>
+    <color name="oneui_surface">#F2F4F7</color>
+    <color name="oneui_card">#FFFFFF</color>
+    <color name="oneui_text_primary">#010102</color>
+    <color name="oneui_text_secondary">#666970</color>
+    <color name="oneui_glass_dark">#99141820</color>
+    <color name="oneui_glass_light">#CCFFFFFF</color>
+    <color name="oneui_dock_bg">#33FFFFFF</color>
+    <color name="oneui_badge_bg">#FF3B30</color>
+    <color name="oneui_white">#FFFFFF</color>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="220dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup_menu"
+    android:orientation="vertical"
+    android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:id="@+id/shortcutsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/optToggleHome"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/add_to_home"
+        android:textColor="@color/oneui_white"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/optAppInfo"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/app_info"
+        android:textColor="@color/oneui_white"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/optHideApp"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/hide_app"
+        android:textColor="@color/oneui_white"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/optUninstall"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/uninstall"
+        android:textColor="#FF6B6B"
+        android:textSize="14sp" />
+</LinearLayout>

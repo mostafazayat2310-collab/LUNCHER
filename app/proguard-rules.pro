@@ -1,0 +1,3 @@
+-keep class com.oneui.launcher.model.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
