@@ -26,6 +26,8 @@ class AppDrawerPagerAdapter(
 
     override fun onBindViewHolder(holder: PageViewHolder, position: Int) {
         val recycler = holder.recyclerView
+        recycler.setHasFixedSize(true)
+        recycler.setItemViewCacheSize(24)
         recycler.layoutManager = GridLayoutManager(recycler.context, cols)
         recycler.adapter = AppDrawerAdapter(
             apps = pages[position],

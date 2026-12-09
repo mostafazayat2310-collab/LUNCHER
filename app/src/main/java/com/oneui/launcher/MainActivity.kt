@@ -15,6 +15,7 @@ import android.view.GestureDetector
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
+import android.view.animation.PathInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -23,6 +24,9 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.viewpager2.widget.ViewPager2
@@ -64,9 +68,11 @@ class MainActivity : AppCompatActivity() {
 
     private var isDrawerOpen = false
     private var isEditMode = false
+    private var drawerPageCount = 1
 
     private lateinit var homePagerAdapter: HomePagerAdapter
     private lateinit var gestureDetector: GestureDetector
+    private val oneUiInterpolator = PathInterpolator(0.22f, 1f, 0.36f, 1f)
 
     private val widgetPickerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -99,8 +105,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemInsets()
 
         appRepo = AppRepository(this)
         layoutRepo = LayoutRepository(this)
@@ -118,12 +126,44 @@ class MainActivity : AppCompatActivity() {
 
         LauncherNotificationListener.onBadgesUpdated = {
             runOnUiThread {
-                refreshHomeUI()
-                refreshDockUI()
+                if (settings.showBadges) {
+                    refreshHomeUI()
+                    refreshDockUI()
+                }
             }
         }
 
         loadAppsAndRefresh()
+    }
+
+    private fun setupEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
+    }
+
+    private fun applySystemInsets() {
+        val dp = resources.displayMetrics.density
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.homeContainer.setPadding(
+                bars.left,
+                bars.top + (8 * dp).toInt(),
+                bars.right,
+                bars.bottom + (6 * dp).toInt()
+            )
+            binding.appDrawerContainer.setPadding(
+                bars.left,
+                bars.top + (12 * dp).toInt(),
+                bars.right,
+                bars.bottom + (12 * dp).toInt()
+            )
+            insets
+        }
     }
 
     override fun onStart() {
@@ -193,7 +233,7 @@ class MainActivity : AppCompatActivity() {
                 if (e1 == null || isEditMode) return false
                 val dy = e2.y - e1.y
                 val dx = e2.x - e1.x
-                if (abs(dy) > abs(dx) && abs(dy) > 90) {
+                if (abs(dy) > abs(dx) * 1.5f && abs(dy) > 100 && abs(velocityY) > 250) {
                     if (dy < 0 && !isDrawerOpen) {
                         openDrawer()
                         return true
@@ -237,15 +277,26 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
+        binding.homeViewPager.offscreenPageLimit = 2
         binding.homeViewPager.adapter = homePagerAdapter
         binding.homeViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 updatePageDots(binding.homePageIndicator, settings.pageCount, position)
             }
         })
+
+        binding.drawerViewPager.offscreenPageLimit = 2
+        binding.drawerViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                updatePageDots(binding.drawerPageIndicator, drawerPageCount, position)
+            }
+        })
     }
 
     private fun setupDrawerControls() {
+        binding.drawerVerticalRecycler.setHasFixedSize(true)
+        binding.drawerVerticalRecycler.setItemViewCacheSize(24)
+
         binding.etSearchApps.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -336,6 +387,7 @@ class MainActivity : AppCompatActivity() {
             layoutRepo.ensureDefaultLayoutIfEmpty(apps)
             val loadedHome = layoutRepo.getHomeItems()
             val loadedDock = layoutRepo.getDockItems()
+            iconCache.preloadAll(apps, settings.iconShape)
 
             withContext(Dispatchers.Main) {
                 allApps = apps
@@ -410,6 +462,7 @@ class MainActivity : AppCompatActivity() {
 
             val perPage = (settings.drawerCols * settings.drawerRows).coerceAtLeast(1)
             val pages = allApps.chunked(perPage).ifEmpty { listOf(emptyList()) }
+            drawerPageCount = pages.size
             binding.drawerViewPager.adapter = AppDrawerPagerAdapter(
                 pages = pages,
                 cols = settings.drawerCols,
@@ -418,12 +471,7 @@ class MainActivity : AppCompatActivity() {
                 onAppClick = { app, view -> launchApp(app, view) },
                 onAppLongClick = { app, view -> showDrawerAppMenu(app, view, isOnHome = false) }
             )
-            updatePageDots(binding.drawerPageIndicator, pages.size, 0)
-            binding.drawerViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-                override fun onPageSelected(position: Int) {
-                    updatePageDots(binding.drawerPageIndicator, pages.size, position)
-                }
-            })
+            updatePageDots(binding.drawerPageIndicator, drawerPageCount, binding.drawerViewPager.currentItem.coerceAtMost(drawerPageCount - 1))
         } else {
             binding.drawerViewPager.visibility = View.GONE
             binding.drawerPageIndicator.visibility = View.GONE
@@ -461,28 +509,50 @@ class MainActivity : AppCompatActivity() {
 
     private fun openDrawer() {
         isDrawerOpen = true
+        binding.appDrawerContainer.animate().cancel()
+        binding.homeContainer.animate().cancel()
         binding.appDrawerContainer.alpha = 0f
-        binding.appDrawerContainer.translationY = 120f
+        binding.appDrawerContainer.translationY = 96f
         binding.appDrawerContainer.visibility = View.VISIBLE
         binding.appDrawerContainer.animate()
             .alpha(1f)
             .translationY(0f)
-            .setDuration(220)
+            .setDuration(240)
+            .setInterpolator(oneUiInterpolator)
+            .withLayer()
             .start()
-        binding.homeContainer.animate().scaleX(0.95f).scaleY(0.95f).alpha(0.3f).setDuration(220).start()
+        binding.homeContainer.animate()
+            .scaleX(0.95f)
+            .scaleY(0.95f)
+            .alpha(0.25f)
+            .setDuration(240)
+            .setInterpolator(oneUiInterpolator)
+            .withLayer()
+            .start()
     }
 
     private fun closeDrawer() {
         isDrawerOpen = false
         binding.etSearchApps.setText("")
         hideKeyboard()
+        binding.appDrawerContainer.animate().cancel()
+        binding.homeContainer.animate().cancel()
         binding.appDrawerContainer.animate()
             .alpha(0f)
-            .translationY(120f)
+            .translationY(96f)
             .setDuration(200)
+            .setInterpolator(oneUiInterpolator)
+            .withLayer()
             .withEndAction { binding.appDrawerContainer.visibility = View.GONE }
             .start()
-        binding.homeContainer.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(200).start()
+        binding.homeContainer.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .alpha(1f)
+            .setDuration(200)
+            .setInterpolator(oneUiInterpolator)
+            .withLayer()
+            .start()
     }
 
     private fun setEditMode(enabled: Boolean) {

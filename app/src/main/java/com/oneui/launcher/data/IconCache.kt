@@ -45,6 +45,15 @@ class IconCache(private val context: Context) {
         }
     }
 
+    fun preloadAll(
+        apps: List<com.oneui.launcher.model.AppInfo>,
+        shape: LauncherSettings.IconShape
+    ) {
+        for (app in apps) {
+            getIcon(app.packageName, app.activityName, shape)
+        }
+    }
+
     fun clear() {
         cache.evictAll()
     }

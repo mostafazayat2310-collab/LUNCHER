@@ -35,9 +35,10 @@ class AppDrawerAdapter(
         holder.tvLabel.text = app.label
 
         val sizePx = (settings.iconSizeDp * holder.itemView.resources.displayMetrics.density).toInt()
-        holder.ivIcon.layoutParams.width = sizePx
-        holder.ivIcon.layoutParams.height = sizePx
-        holder.ivIcon.requestLayout()
+        if (holder.ivIcon.layoutParams.width != sizePx || holder.ivIcon.layoutParams.height != sizePx) {
+            holder.ivIcon.layoutParams.width = sizePx
+            holder.ivIcon.layoutParams.height = sizePx
+        }
 
         val bmp = iconCache.getIcon(app.packageName, app.activityName, settings.iconShape)
         if (bmp != null) {
